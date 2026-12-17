@@ -1,0 +1,20 @@
+{
+  "name": "경매 AI 토론방",
+  "short_name": "토론방",
+  "description": "경매 AI 토론방 실시간 웹 클라이언트",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1015",
+  "theme_color": "#0a1015",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
