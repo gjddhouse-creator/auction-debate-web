@@ -576,10 +576,10 @@ window.TV = (function () {
     var idx = r[I.sgg], key = idx + "|" + r[I.bjd];
     var open = selected && selected.key === key;
     var prevZero = (r[I.tp] === 0 && r[I.t12] > 0);
-    var sub = st.sgg === "all" ? sggLabel(idx) : KIND_KO[st.kind];
+    var sub = st.sgg === "all" ? sggLabel(idx) : (st.kind === "all" ? "" : KIND_KO[st.kind]);
     return '<div class="tv-row" data-key="' + esc(key) + '">' +
       '<button class="tv-row-btn" type="button" aria-expanded="' + (open ? "true" : "false") + '">' +
-        '<span class="tv-c1"><b>' + esc(r[I.dong]) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<span class="tv-c1"><b>' + esc(r[I.dong]) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span>" +
         '<span class="tv-cell"><i>최근 1년</i><b>' + comma(r[I.t12]) + "</b></span>" +
         '<span class="tv-cell"><i>전년</i><b>' + comma(r[I.tp]) + "</b></span>" +
         '<span class="tv-cell"><i>증감</i>' + chgHtml(r[I.chg], prevZero) + "</span>" +
