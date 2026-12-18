@@ -11,6 +11,7 @@
 <title>경매 AI 토론방</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tv.css?v=20261218a">
 <style>
   :root{
     --bg:#f6f7f9;
@@ -98,6 +99,25 @@
   /* ───────────── 본 화면 ───────────── */
   #app{position:fixed; inset:0; display:flex; flex-direction:column;}
   #app[hidden]{display:none;}
+
+  /* 상단 전환 탭 */
+  .tabbar{
+    flex:0 0 auto; display:flex; gap:4px; padding:8px 16px 0; background:rgba(255,255,255,.9);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line); z-index:25;
+    padding-top:calc(8px + env(safe-area-inset-top));
+  }
+  .tabbar button{
+    flex:1 1 0; max-width:280px; min-height:40px; padding:0 12px; border:0; border-bottom:2.5px solid transparent;
+    background:transparent; color:var(--muted); font-size:13.5px; font-weight:800; letter-spacing:-.01em;
+    cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .tabbar button.on{color:#0f172a; border-bottom-color:var(--mint);}
+  .tabbar button:hover{color:var(--txt2);}
+  #app.tv-mode header.top,
+  #app.tv-mode main.chat,
+  #app.tv-mode .jump,
+  #app.tv-mode footer.composer{display:none;}
+  @media (min-width:720px){ .tabbar{padding-left:22px; padding-right:22px;} }
 
   header.top{
     flex:0 0 auto; background:rgba(255,255,255,.88); backdrop-filter:blur(12px);
@@ -335,6 +355,11 @@
 
 <!-- ─────────── 토론방 ─────────── -->
 <div id="app" hidden>
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <button type="button" class="on" data-view="debate" role="tab" aria-selected="true">💬 AI 토론방</button>
+    <button type="button" data-view="turnover" role="tab" aria-selected="false">📊 동별 활발도</button>
+  </nav>
+
   <header class="top">
     <div class="top-inner">
       <div class="room">
@@ -382,10 +407,14 @@
       <span id="hintRight" class="num"></span>
     </div>
   </footer>
+
+  <!-- ─────────── 📊 전국 동별 활발도 ─────────── -->
+  <section id="tv" aria-label="전국 동별 활발도"></section>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="tv.js?v=20261218a"></script>
 <script>
 (function () {
   "use strict";
@@ -773,6 +802,31 @@
     });
   }
 
+  /* ── 화면 전환 탭 (토론방 ↔ 동별 활발도) ───────────────── */
+  var VIEW_KEY = "adw_view_v1";
+  var tabBtns = [].slice.call(document.querySelectorAll(".tabbar button[data-view]"));
+  function setView(v) {
+    var on = (v === "turnover");
+    $("app").classList.toggle("tv-mode", on);
+    tabBtns.forEach(function (b) {
+      var me = b.dataset.view === v;
+      b.classList.toggle("on", me);
+      b.setAttribute("aria-selected", me ? "true" : "false");
+    });
+    if (window.TV) window.TV.setActive(on);
+    try { sessionStorage.setItem(VIEW_KEY, v); } catch (e) {}
+    if (!on) setTimeout(function () { if (chat) chat.scrollTop = chat.scrollHeight; }, 30);
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setView(b.dataset.view); });
+  });
+  function initialView() {
+    var v = null;
+    try { v = sessionStorage.getItem(VIEW_KEY); } catch (e) {}
+    if (location.hash === "#dong" || location.hash === "#tv") v = "turnover";
+    return v === "turnover" ? "turnover" : "debate";
+  }
+
   /* ── PIN ─────────────────────────────────────────────────── */
   var pinInputs = [].slice.call(document.querySelectorAll("#pinBox input"));
   var gateBusy = false;
@@ -903,6 +957,7 @@
   function start() {
     $("gate").style.display = "none";
     $("app").hidden = false;
+    setView(initialView());
     setLive("connecting");
 
     loadLib().then(function () {
