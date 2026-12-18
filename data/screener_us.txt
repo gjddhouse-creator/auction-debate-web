@@ -1,0 +1,61 @@
+// ==UserScript==
+// @name         탱크스크리너 네이버 호가 브리지
+// @namespace    tank-screener
+// @version      1.0
+// @description  탱크옥션 스크리너가 네이버부동산 매매 호가를 읽을 수 있게 중계합니다. 네이버 부동산 조회(읽기)만 하며 다른 사이트에는 접속하지 않습니다.
+// @match        https://www.tankauction.com/*
+// @match        https://tankauction.com/*
+// @grant        GM_xmlhttpRequest
+// @connect      fin.land.naver.com
+// @run-at       document-start
+// ==/UserScript==
+
+(function () {
+  'use strict';
+  const BASE = 'https://fin.land.naver.com/front-api/v1/';
+  const GAP = 200; // 요청 간격(ms): 네이버 차단 방지
+  let last = 0;
+  const queue = [];
+  let busy = false;
+
+  const pump = () => {
+    if (busy || !queue.length) return;
+    busy = true;
+    const job = queue.shift();
+    const wait = Math.max(0, last + GAP - Date.now());
+    setTimeout(() => {
+      last = Date.now();
+      GM_xmlhttpRequest({
+        method: job.method,
+        url: job.url,
+        headers: job.method === 'POST' ? { 'Content-Type': 'application/json' } : {},
+        data: job.body || undefined,
+        timeout: 20000,
+        onload: (r) => { reply(job.id, r.status, r.responseText); },
+        onerror: () => { reply(job.id, 0, ''); },
+        ontimeout: () => { reply(job.id, 0, ''); },
+      });
+      busy = false;
+      pump();
+    }, wait);
+  };
+
+  const reply = (id, status, text) => {
+    window.postMessage({ tkNv: 'res', id, status, text }, location.origin);
+  };
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.tkNv !== 'req') return;
+    const d = e.data;
+    const url = String(d.url || '');
+    // 네이버 부동산 조회 API만 허용
+    if (!url.startsWith(BASE)) { reply(d.id, 403, ''); return; }
+    const method = d.method === 'POST' ? 'POST' : 'GET';
+    queue.push({ id: d.id, url, method, body: method === 'POST' ? String(d.body || '') : '' });
+    pump();
+  });
+
+  const mark = () => { try { document.documentElement.setAttribute('data-tk-nv-bridge', '1.0'); } catch (e) {} };
+  mark();
+  document.addEventListener('DOMContentLoaded', mark);
+})();

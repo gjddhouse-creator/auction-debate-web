@@ -12,6 +12,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="tv.css?v=20261218d">
+<link rel="stylesheet" href="screener.css?v=20261218a">
 <style>
   :root{
     --bg:#f6f7f9;
@@ -117,7 +118,12 @@
   #app.tv-mode main.chat,
   #app.tv-mode .jump,
   #app.tv-mode footer.composer{display:none;}
+  #app.scr-mode header.top,
+  #app.scr-mode main.chat,
+  #app.scr-mode .jump,
+  #app.scr-mode footer.composer{display:none;}
   @media (min-width:720px){ .tabbar{padding-left:22px; padding-right:22px;} }
+  @media (max-width:420px){ .tabbar{padding-left:8px; padding-right:8px;} .tabbar button{padding:0 5px; font-size:12.5px;} }
 
   header.top{
     flex:0 0 auto; background:rgba(255,255,255,.88); backdrop-filter:blur(12px);
@@ -358,6 +364,7 @@
   <nav class="tabbar" role="tablist" aria-label="화면 전환">
     <button type="button" class="on" data-view="debate" role="tab" aria-selected="true">💬 AI 토론방</button>
     <button type="button" data-view="turnover" role="tab" aria-selected="false">📊 동별 활발도</button>
+    <button type="button" data-view="screener" role="tab" aria-selected="false">🔎 탱크 스크리너</button>
   </nav>
 
   <header class="top">
@@ -410,11 +417,98 @@
 
   <!-- ─────────── 📊 전국 동별 활발도 ─────────── -->
   <section id="tv" aria-label="전국 동별 활발도"></section>
+
+  <!-- ─────────── 🔎 탱크 스크리너 설치 ─────────── -->
+  <section id="screener" aria-label="탱크 스크리너 설치">
+    <div class="scr-wrap">
+      <div class="scr-head">
+        <div>
+          <h2>🔎 탱크 스크리너 <span class="scr-ver">v182.17</span></h2>
+          <p class="scr-meta">탱크옥션에서 북마크(휴대폰·PC 크롬) 또는 탬퍼몽키(PC 크롬)로 실행하는 스크리너 설치 안내입니다.</p>
+        </div>
+        <div class="scr-stamp">북마크용 코드 원문 그대로<br>v182.17 · 통합판</div>
+      </div>
+
+      <div class="scr-banner">
+        <div class="scr-banner-top"><span class="scr-badge">v182.17</span><b>탱크 스크리너 · 휴대폰에서 검색하기</b></div>
+        <p class="scr-banner-sum">매도 점수 + 국토부 동별 활발도·급매선(공공데이터포털 인증키 있으면 매달 자동 최신) · 상세 핵심 요약 · 매도 난이도 점수(빌라·오피스텔, 팔기 쉬운 순) · 빌라 실거래 없으면 네이버 호가로 시세 · 중도상환수수료 기본 0.5% · 네이버 호가 상한(PC, 탬퍼몽키) · 빌라 직거래 제외(공공데이터포털 인증키 필요) · 시행사 가격표 매각 제외</p>
+        <p class="scr-banner-lead">한 번만 "북마크"를 만들어 두면, 이후에는 탱크옥션에서 그 북마크를 눌러 휴대폰에서도 검색할 수 있습니다. 결과는 카드 형태로 보입니다.</p>
+      </div>
+
+      <div class="scr-card">
+        <div class="scr-card-head">
+          <h3>① 북마크용 코드 복사</h3>
+          <span class="scr-sub" id="scrBmState">탭을 열면 코드를 준비합니다…</span>
+        </div>
+        <p class="scr-desc">아래 버튼을 누르면 북마크 URL 칸에 붙여넣을 코드가 클립보드에 복사됩니다. (v182.17 원문 그대로)</p>
+        <div class="scr-actions">
+          <button type="button" class="scr-btn primary" id="scrCopyBm">① 북마크용 코드 복사</button>
+          <button type="button" class="scr-btn" id="scrToggleBm" aria-expanded="false" aria-controls="scrBmBox">코드 펼쳐 보기</button>
+        </div>
+        <div id="scrBmMsg" class="scr-msg" role="status" aria-live="polite"></div>
+        <div id="scrBmBox" class="scr-box" hidden>
+          <p class="scr-hint">자동 복사가 안 되면 상자 안을 길게 눌러 전체 선택 → 복사하세요.</p>
+          <textarea id="scrBm" readonly spellcheck="false" aria-label="북마크용 코드 원문"></textarea>
+        </div>
+      </div>
+
+      <div class="scr-card">
+        <h3>② 북마크 만들기 (최초 1회)</h3>
+        <div class="scr-cols">
+          <div class="scr-step">
+            <h4>안드로이드 크롬</h4>
+            <ol><li>크롬에서 아무 페이지나 열고 오른쪽 위 <code>⋮</code> → <b>별표(북마크 추가)</b>를 누릅니다.</li>
+            <li><code>⋮</code> → <b>북마크</b>에서 방금 만든 북마크를 길게 눌러 <b>수정</b>을 엽니다.</li>
+            <li>이름을 <code>탱크스크리너</code>로 바꾸고, <b>URL 칸을 전부 지운 뒤 ①에서 복사한 코드를 붙여넣고</b> 저장합니다.</li></ol>
+          </div>
+          <div class="scr-step">
+            <h4>아이폰 사파리</h4>
+            <ol><li>사파리에서 아무 페이지나 열고 공유 버튼 → <b>즐겨찾기에 추가</b>를 누릅니다.</li>
+            <li>북마크 버튼 → 즐겨찾기 → <b>편집</b>에서 방금 만든 항목을 눌러, 이름을 <code>탱크스크리너</code>로 바꾸고 <b>주소를 지운 뒤 코드를 붙여넣고</b> 완료합니다.</li></ol>
+          </div>
+          <div class="scr-step">
+            <h4>PC 크롬</h4>
+            <ol><li>크롬에서 아무 페이지나 연 뒤 북마크바(<code>Ctrl+Shift+B</code>, 맥은 <code>⌘+Shift+B</code>) 빈 곳을 오른쪽 클릭 → <b>페이지 추가</b>를 누릅니다.</li>
+            <li>이름을 <code>탱크스크리너</code>로, <b>URL</b> 칸을 전부 지우고 ①에서 복사한 코드를 붙여넣은 뒤 <b>저장</b>합니다.</li>
+            <li><code>www.tankauction.com</code>에 로그인한 탭에서 북마크바의 <code>탱크스크리너</code>를 누르면 스크리너가 뜹니다.</li></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="scr-card">
+        <h3>③ 사용하기</h3>
+        <ol><li>휴대폰 브라우저(크롬/사파리)에서 <code>www.tankauction.com</code>에 접속해 로그인합니다. <b>m.tankauction.com(모바일 버전)이 아니라 www 주소여야 합니다.</b></li>
+        <li><b>안드로이드</b>: 주소창에 <code>탱크스크리너</code>를 입력하고 아래에 뜨는 북마크(별 아이콘)를 누릅니다. <b>아이폰</b>: 북마크 → 즐겨찾기 → <code>탱크스크리너</code>를 누릅니다.</li>
+        <li>화면 위에 스크리너가 뜨면 지역·모드를 고르고 <b>실행</b>을 누릅니다. 약 1분 뒤 카드가 나옵니다. 각 카드의 "모바일 탱크옥션에서 보기"로 상세를 열 수 있습니다.</li></ol>
+      </div>
+
+      <div class="scr-card">
+        <h3>④ (PC 크롬) 네이버 호가 반영 - 탬퍼몽키 브리지 (최초 1회)</h3>
+        <p class="scr-desc">설치하면 스크리너가 아파트의 같은 평형 네이버 매매 호가를 읽어, 실거래 시세가 <b>호가 하위 25% ×0.97</b>보다 높으면 그 값으로 낮추고, 실거래가 없으면 호가(3건 이상)로 시세를 추정합니다. 빌라는 본 건물 실거래가 없을 때 같은 건물·같은 평형 매매 호가(1건 이상) 하위 25% ×0.90을 시세로 씁니다. 설치하지 않으면 이 기능만 꺼지고 나머지는 그대로 동작합니다. 휴대폰 크롬은 확장 프로그램을 쓸 수 없어 PC에서만 됩니다.</p>
+        <ol><li>크롬 웹스토어에서 <b>Tampermonkey</b>를 설치합니다.</li>
+        <li>주소창에 <code>chrome://extensions</code> → Tampermonkey <b>세부정보</b> → <b>사용자 스크립트 허용</b>을 켭니다. (이 항목이 없는 크롬은 오른쪽 위 <b>개발자 모드</b>를 켭니다.)</li>
+        <li>아래 버튼으로 스크립트를 복사합니다.</li>
+        <li>Tampermonkey 아이콘 → <b>새 스크립트 만들기</b> → 기본 내용을 모두 지우고 붙여넣은 뒤 <b>Ctrl+S</b>로 저장합니다.</li>
+        <li>탱크옥션 탭을 <b>새로고침</b>한 뒤 스크리너를 열면, 옵션의 "네이버 호가로 시세 상한"에 <b>브리지 연결됨</b>이 보입니다. 접속 허용을 묻는 창이 뜨면 <b>항상 허용</b>을 누르세요.</li></ol>
+        <div class="scr-actions" style="margin-top:10px">
+          <button type="button" class="scr-btn primary" id="scrCopyUs">④ 탬퍼몽키 스크립트 복사</button>
+          <button type="button" class="scr-btn" id="scrToggleUs" aria-expanded="false" aria-controls="scrUsBox">스크립트 펼쳐 보기</button>
+          <span class="scr-sub" id="scrUsState"></span>
+        </div>
+        <div id="scrUsMsg" class="scr-msg" role="status" aria-live="polite"></div>
+        <div id="scrUsBox" class="scr-box" hidden>
+          <p class="scr-hint">자동 복사가 안 되면 상자 안을 전체 선택 후 복사하세요.</p>
+          <textarea id="scrUs" readonly spellcheck="false" aria-label="탬퍼몽키 스크립트 원문"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script src="tv.js?v=20261218d"></script>
+<script src="screener.js?v=20261218a"></script>
 <script>
 (function () {
   "use strict";
@@ -802,29 +896,43 @@
     });
   }
 
-  /* ── 화면 전환 탭 (토론방 ↔ 동별 활발도) ───────────────── */
+  /* ── 화면 전환 탭 (토론방 ↔ 동별 활발도 ↔ 탱크 스크리너) ── */
   var VIEW_KEY = "adw_view_v1";
   var tabBtns = [].slice.call(document.querySelectorAll(".tabbar button[data-view]"));
+  function viewHash(v) {
+    return v === "turnover" ? "#dong" : v === "screener" ? "#screener" : "";
+  }
   function setView(v) {
+    if (v !== "turnover" && v !== "screener") v = "debate";
     var on = (v === "turnover");
+    var scr = (v === "screener");
     $("app").classList.toggle("tv-mode", on);
+    $("app").classList.toggle("scr-mode", scr);
     tabBtns.forEach(function (b) {
       var me = b.dataset.view === v;
       b.classList.toggle("on", me);
       b.setAttribute("aria-selected", me ? "true" : "false");
     });
     if (window.TV) window.TV.setActive(on);
+    if (window.SCR) window.SCR.setActive(scr);
     try { sessionStorage.setItem(VIEW_KEY, v); } catch (e) {}
-    if (!on) setTimeout(function () { if (chat) chat.scrollTop = chat.scrollHeight; }, 30);
+    try { history.replaceState(null, "", location.pathname + location.search + viewHash(v)); } catch (e2) {}
+    if (!on && !scr) setTimeout(function () { if (chat) chat.scrollTop = chat.scrollHeight; }, 30);
   }
   tabBtns.forEach(function (b) {
     b.addEventListener("click", function () { setView(b.dataset.view); });
   });
+  window.addEventListener("hashchange", function () {
+    if (!$("app").hidden) setView(initialView());
+  });
   function initialView() {
     var v = null;
     try { v = sessionStorage.getItem(VIEW_KEY); } catch (e) {}
-    if (location.hash === "#dong" || location.hash === "#tv") v = "turnover";
-    return v === "turnover" ? "turnover" : "debate";
+    var h = location.hash;
+    if (h === "#dong" || h === "#tv" || h === "#turnover") v = "turnover";
+    else if (h === "#screener" || h === "#scr") v = "screener";
+    else if (h === "#debate" || h === "#chat") v = "debate";
+    return (v === "turnover" || v === "screener") ? v : "debate";
   }
 
   /* ── PIN ─────────────────────────────────────────────────── */
