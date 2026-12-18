@@ -6,7 +6,7 @@
     background:var(--bg); color:var(--txt); font-size:13.5px;}
 #tv.on{display:block;}
 #tv *{box-sizing:border-box;}
-#tv button, #tv input, #tv select{font-family:inherit; font-size:inherit; color:inherit;}
+.tv-wrap button, .tv-wrap input, .tv-wrap select{font-family:inherit; font-size:inherit; color:inherit;}
 #tv .num{font-variant-numeric:tabular-nums;}
 
 .tv-wrap{max-width:1240px; margin:0 auto; padding:16px 16px 48px; display:grid; gap:12px;}
