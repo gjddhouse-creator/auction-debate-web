@@ -125,7 +125,10 @@
 .tv-cohort > summary{list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:8px;
   font-size:14.5px; font-weight:800; letter-spacing:-.01em;}
 .tv-cohort > summary::-webkit-details-marker{display:none;}
-.tv-cohort > summary .tv-arrow{margin-left:auto; color:#94a3b8; font-size:12px; font-weight:700;}
+.tv-cohort > summary .tv-arrow{margin-left:auto; color:#94a3b8; font-size:12px; font-weight:700; white-space:nowrap;}
+.tv-cohort > summary .tv-arrow::after{content:"펼치기 ▾";}
+.tv-cohort[open] > summary .tv-arrow::after{content:"접기 ▴";}
+.tv-cohort > summary{user-select:none;}
 .tv-cohort[open] > summary{border-bottom:1px solid var(--line);}
 .tv-cohort-body{padding:12px 14px 16px; display:grid; gap:10px;}
 .tv-cgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:8px;}

@@ -276,7 +276,7 @@ window.TV = (function () {
     "</div>" +
     '<details class="tv-cohort" id="tvCohortCard">' +
       '<summary>🏠 내 물건 판정 <span style="font-weight:600;color:var(--muted);font-size:12px">급매선 대비 매도 시점</span>' +
-        '<span class="tv-arrow">펼치기 ▾</span></summary>' +
+        '<span class="tv-arrow" aria-hidden="true"></span></summary>' +
       '<div class="tv-cohort-body">' +
         '<p class="tv-note" style="margin:0">표에서 동을 하나 누르면 그 동 기준으로 판정합니다. 같은 유형 · 전용면적 ±20% · ' +
           "준공연도 ±7년 (기준가 입력 시 매매 중위가 ±30%) 단지를 비교군으로 잡고, 최근 6개월(10건 미만이면 12개월) " +
