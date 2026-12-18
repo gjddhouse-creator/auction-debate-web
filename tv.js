@@ -6,7 +6,7 @@
 window.TV = (function () {
   "use strict";
 
-  var BUILD = "20261218a";
+  var BUILD = "20261218b";
   var KIND_KO = { all: "전체", villa: "빌라", offi: "오피스텔" };
   var KIND_IDX = { all: 0, villa: 1, offi: 2 };
   var KIND_OF = ["all", "villa", "offi"];
